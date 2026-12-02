@@ -119,7 +119,7 @@ On a `.bas` file, BASIC65-only words such as `SPEED` and `GRAPHIC` are painted a
 
 ## Publish
 
-Layout matches a Zed registry extension: `extension.toml` (`schema_version = 1`), languages under `languages/`, the grammar referenced by `repository`, `rev`, and `path`, and an `LICENSE` file. The license in this repo is **MIT**. Change it before you publish if you want something else.
+Not submitted to the Zed extension registry. The checklist and the later submission steps are in [docs/REGISTRY.md](docs/REGISTRY.md). The license in this repo is **MIT**.
 
 ## License
 

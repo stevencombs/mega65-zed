@@ -382,12 +382,16 @@ cbm_elf_cpu() {
 }
 
 cbm_seven_zip() {
-  if command -v 7zz >/dev/null 2>&1; then
-    command -v 7zz
+  local hit
+  # Same places as the other tools. A short PATH still finds Homebrew's 7zz.
+  hit="$(cbm_search_named 7zz || true)"
+  if [[ -n "$hit" ]]; then
+    printf '%s\n' "$hit"
     return 0
   fi
-  if command -v 7z >/dev/null 2>&1; then
-    command -v 7z
+  hit="$(cbm_search_named 7z || true)"
+  if [[ -n "$hit" ]]; then
+    printf '%s\n' "$hit"
     return 0
   fi
   echo "7z/7zz is not installed. Install p7zip or sevenzip and re-run. This installer does not install Homebrew." >&2
