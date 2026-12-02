@@ -108,6 +108,9 @@ export HOME="$WORK/home"
 export CBM_BIN_DIR="$WORK/bin"
 export M65TOOLS="$WORK/m65tools"
 mkdir -p "$HOME" "$CBM_BIN_DIR" "$M65TOOLS" "$HOME/m65tools" "$HOME/.local/bin" "$WORK/path"
+# The fakes below must win over a system petcat. Keep the caller's PATH for
+# the real installer: macOS GitHub runners keep 7z off /usr/bin.
+ORIGINAL_PATH="$PATH"
 export PATH="$WORK/path:/usr/bin:/bin"
 
 cat >"$WORK/path/petcat" <<'EOF'
@@ -469,10 +472,17 @@ if (root / "themes" / "mega65.json").exists():
 print("ok manifest and snippets")
 PY
 
+# 7zz is found in a known directory when it is not on PATH.
+printf '#!/bin/bash\nexit 0\n' >"$HOME/.local/bin/7zz"
+chmod +x "$HOME/.local/bin/7zz"
+got="$(PATH="/usr/bin:/bin" cbm_seven_zip)"
+assert_eq "$got" "$HOME/.local/bin/7zz" "7zz in ~/.local/bin is used when PATH has none"
+rm -f "$HOME/.local/bin/7zz"
+
 INST_HOME="$WORK/install-home"
 mkdir -p "$INST_HOME"
 env -u CBM_BIN_DIR -u M65TOOLS -u PETCAT -u XMEGA65 -u ETHERLOAD \
-  HOME="$INST_HOME" SHELL=/bin/bash \
+  HOME="$INST_HOME" SHELL=/bin/bash PATH="$ORIGINAL_PATH" \
   "$ROOT/mega65zed-install.sh"
 [[ -x "$INST_HOME/.retrocombs-m65/bin/petcat" ]]
 [[ -x "$INST_HOME/.retrocombs-m65/bin/mega65.sh" ]]

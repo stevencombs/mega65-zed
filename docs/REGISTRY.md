@@ -57,13 +57,14 @@ Sources:
 **Fixed in this PR**
 
 - The README used to say the layout already matches a registry extension. It now points here. The tree as committed still fails the packager, because themes are mixed with the language.
+- The macOS tool job was already red on PR #1. The test set `PATH` to a fake directory plus `/usr/bin:/bin` and left it there, so the installer could not see the runner's `7z`. `cbm_seven_zip` now uses the same known directories as the other tools, and the installer step of the test keeps the original `PATH`.
 
 **Open**
 
 - The real tree does not package. Themes have to be split or dropped before a registry pull request will build. See decisions.
 - The description lists petcat, VICE, XEMU, and etherload. Those tools are not in the archive. A reviewer may ask for wording that says the tasks call tools the person already installed. Optional. This PR leaves the description.
 - Nobody installed this folder as a Zed dev extension on this machine. Zed's prerequisite is to test highlighting and snippets in Zed at the commit you submit.
-- macOS was not run here. GitHub CI on the parent branch already covers Ubuntu and macOS for the grammar and tool tests.
+- A green macOS CI run on this branch is the confirmation of the 7-Zip lookup fix. It was not re-run on a Mac from this machine.
 
 ## Decisions
 
